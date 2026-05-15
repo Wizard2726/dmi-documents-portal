@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The DMI Documents Library</title>
+
+<!-- =========================================================
+     GOOGLE ANALYTICS (GA4)
+     Replace G-XXXXXXXXXX with your GA4 Measurement ID.
+     ========================================================= -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:        #0A2540;
+  --navy-deep:   #061A30;
+  --burgundy:    #722F37;
+  --gold:        #C9A961;
+  --gold-dark:   #A88845;
+  --cream:       #F6F1E6;
+  --parchment:   #FBF7EC;
+  --paper:       #FEFCF6;
+  --ink:         #1A1F2B;
+  --ink-muted:   #5B5346;
+  --border:      #E5DCC4;
+  --shadow-sm:   0 1px 3px rgba(10,37,64,0.08);
+  --shadow-md:   0 6px 18px rgba(10,37,64,0.10);
+  --shadow-lg:   0 20px 40px rgba(10,37,64,0.18);
+  --serif:       'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --serif-alt:   'Cormorant Garamond', Georgia, serif;
+  --sans:        'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(201,169,97,0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 90%, rgba(114,47,55,0.04) 0%, transparent 50%);
+}
+
+/* ============== TOP BAR ============== */
+.topbar {
+  background: var(--navy);
+  color: var(--cream);
+  padding: 14px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 3px solid var(--gold);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+
+/* ---- DMI LOGO ----
+   Replace the <svg> block below with:
+   <img src="dmi-logo.png" alt="DMI" style="height:42px;">
+   ...if you have your actual logo file. */
+.logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+.logo-mark {
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--gold);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--navy-deep);
+  position: relative;
+}
+.logo-mark::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 0.5px solid var(--gold);
+  border-radius: 2px;
+  opacity: 0.5;
+}
+.logo-mark span {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--gold);
+  letter-spacing: 1px;
+  z-index: 1;
+}
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+.logo-text .name {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--cream);
+  letter-spacing: 0.8px;
+}
+.logo-text .tagline {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.topbar-search {
+  flex: 1;
+  max-width: 480px;
+  position: relative;
+}
+.topbar-search input {
+  width: 100%;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(201,169,97,0.3);
+  border-radius: 4px;
+  padding: 10px 14px 10px 40px;
+  color: var(--cream);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  letter-spacing: 0.2px;
+  transition: all 0.2s;
+}
+.topbar-search input::placeholder {
+  color: rgba(246,241,230,0.5);
+  font-style: italic;
+}
+.topbar-search input:focus {
+  outline: none;
+  border-color: var(--gold);
+  background: rgba(255,255,255,0.12);
+}
+.topbar-search svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.6;
+}
+
+.visit-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(201,169,97,0.12);
+  border: 1px solid rgba(201,169,97,0.3);
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-family: var(--serif);
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  color: var(--cream);
+  flex-shrink: 0;
+}
+.visit-pill strong {
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* ============== HERO ============== */
+.hero {
+  text-align: center;
+  padding: 70px 24px 50px;
+  position: relative;
+}
+.hero .ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 18px;
+  color: var(--gold);
+}
+.hero .ornament .rule {
+  width: 60px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.6;
+}
+.hero .ornament .diamond {
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 52px;
+  color: var(--navy);
+  line-height: 1.1;
+  margin-bottom: 14px;
+  letter-spacing: -0.5px;
+}
+.hero h1 .it {
+  font-style: italic;
+  font-family: var(--serif-alt);
+  font-weight: 500;
+  color: var(--burgundy);
+}
+.hero .subtitle {
+  font-family: var(--serif-alt);
+  font-size: 19px;
+  font-style: italic;
+  color: var(--ink-muted);
+  font-weight: 400;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+/* ============== LIBRARY VIEW ============== */
+.library {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 48px 80px;
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 16px;
+  margin-bottom: 48px;
+}
+.section-head h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 26px;
+  color: var(--navy);
+}
+.section-head .meta {
+  font-family: var(--serif-alt);
+  font-style: italic;
+  color: var(--ink-muted);
+  font-size: 15px;
+}
+
+/* Shelf grid - 4 books per row on desktop */
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 36px 28px;
+  perspective: 1200px;
+}
+
+/* ============== BOOK ============== */
+.book {
+  position: relative;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  height: 320px;
+}
+.book:hover {
+  transform: translateY(-8px) rotateY(-6deg);
+}
+.book:hover .book-cover {
+  box-shadow:
+    -8px 12px 24px rgba(10,37,64,0.25),
+    -2px 4px 8px rgba(0,0,0,0.15);
+}
+
+.book-cover {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--cover-color, var(--navy));
+  border-radius: 2px 6px 6px 2px;
+  padding: 28px 22px 22px 32px;
+  box-shadow:
+    -4px 6px 12px rgba(10,37,64,0.18),
+    -1px 2px 4px rgba(0,0,0,0.1);
+  transition: box-shadow 0.4s;
+  display: flex;
+  flex-direction: column;
+  color: var(--cream);
+  overflow: hidden;
+}
+
+/* Book spine effect (left edge) */
+.book-cover::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  background: linear-gradient(90deg,
+    rgba(0,0,0,0.35) 0%,
+    rgba(0,0,0,0.15) 40%,
+    rgba(255,255,255,0.05) 90%,
+    transparent 100%);
+  border-radius: 2px 0 0 2px;
+}
+/* Subtle texture/pattern overlay */
+.book-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 3px,
+      rgba(0,0,0,0.02) 3px,
+      rgba(0,0,0,0.02) 4px
+    );
+  pointer-events: none;
+}
+
+/* Decorative gold frame on cover */
+.book-frame {
+  position: absolute;
+  top: 16px;
+  right: 14px;
+  bottom: 16px;
+  left: 26px;
+  border: 1px solid rgba(201,169,97,0.5);
+  border-radius: 1px;
+  pointer-events: none;
+}
+.book-frame::before, .book-frame::after {
+  content: "";
+  position: absolute;
+  background: rgba(201,169,97,0.5);
+}
+.book-frame::before { /* top decorative line */
+  left: 12px; right: 12px; top: 8px; height: 0.5px;
+}
+.book-frame::after { /* bottom decorative line */
+  left: 12px; right: 12px; bottom: 8px; height: 0.5px;
+}
+
+.book-volume {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+  opacity: 0.85;
+  z-index: 1;
+}
+.book-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.15;
+  color: var(--cream);
+  margin-bottom: 8px;
+  z-index: 1;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+.book-subtitle {
+  font-family: var(--serif-alt);
+  font-style: italic;
+  font-size: 14px;
+  color: rgba(246,241,230,0.85);
+  line-height: 1.45;
+  z-index: 1;
+  margin-bottom: auto;
+}
+.book-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  z-index: 1;
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 0.5px solid rgba(201,169,97,0.35);
+}
+.book-count {
+  font-family: var(--serif);
+  font-size: 13px;
+  color: var(--gold);
+  letter-spacing: 0.3px;
+}
+.book-count .num {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--cream);
+  display: block;
+  line-height: 1;
+}
+.book-emblem {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 12px;
+  color: var(--gold);
+  opacity: 0.9;
+}
+
+/* Cover color variants per category */
+.book[data-cat="fpa"]       .book-cover { background: linear-gradient(135deg, #0A2540 0%, #143456 100%); }
+.book[data-cat="vena"]      .book-cover { background: linear-gradient(135deg, #5C1B22 0%, #7B2A33 100%); }
+.book[data-cat="datalake"]  .book-cover { background: linear-gradient(135deg, #1B3A2E 0%, #2A553F 100%); }
+.book[data-cat="policies"]  .book-cover { background: linear-gradient(135deg, #3A2E5A 0%, #4F4275 100%); }
+.book[data-cat="training"]  .book-cover { background: linear-gradient(135deg, #6B4423 0%, #8B5A2E 100%); }
+.book[data-cat="templates"] .book-cover { background: linear-gradient(135deg, #1F4858 0%, #2E6172 100%); }
+.book[data-cat="misc"]      .book-cover { background: linear-gradient(135deg, #2D2A26 0%, #423E37 100%); }
+
+/* ============== BOOK INTERIOR (DETAIL VIEW) ============== */
+.interior {
+  display: none;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 48px 100px;
+  animation: pageOpen 0.5s ease-out;
+}
+.interior.active { display: block; }
+
+@keyframes pageOpen {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  color: var(--navy);
+  font-family: var(--serif-alt);
+  font-style: italic;
+  font-size: 15px;
+  cursor: pointer;
+  padding: 8px 0;
+  margin-bottom: 24px;
+  transition: color 0.2s;
+}
+.back-link:hover { color: var(--burgundy); }
+.back-link::before {
+  content: "←";
+  font-size: 18px;
+}
+
+.page {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 64px 72px 72px;
+  box-shadow:
+    var(--shadow-lg),
+    inset 0 0 80px rgba(201,169,97,0.04);
+  position: relative;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 31px,
+      rgba(10,37,64,0.02) 31px,
+      rgba(10,37,64,0.02) 32px
+    );
+}
+/* "Binding" shadow on the left */
+.page::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 30px;
+  background: linear-gradient(90deg,
+    rgba(0,0,0,0.06) 0%,
+    transparent 100%);
+  pointer-events: none;
+  border-radius: 3px 0 0 3px;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 48px;
+  padding-bottom: 28px;
+  border-bottom: 0.5px solid var(--border);
+  position: relative;
+}
+.page-header .volume-label {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 12px;
+  color: var(--gold-dark);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.page-header h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 44px;
+  color: var(--navy);
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+.page-header .description {
+  font-family: var(--serif-alt);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--ink-muted);
+  max-width: 540px;
+  margin: 0 auto;
+}
+.page-header::after {
+  content: "❖";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--paper);
+  padding: 0 16px;
+  color: var(--gold);
+  font-size: 14px;
+}
+
+.toc-label {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 13px;
+  text-align: center;
+  color: var(--ink-muted);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 36px;
+}
+
+.entries {
+  list-style: none;
+}
+.entry {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  gap: 20px;
+  padding: 22px 0;
+  border-bottom: 0.5px dashed var(--border);
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.2s;
+  align-items: baseline;
+}
+.entry:last-child { border-bottom: none; }
+.entry:hover { padding-left: 8px; }
+.entry:hover .entry-title { color: var(--burgundy); }
+.entry:hover .entry-number { color: var(--burgundy); }
+
+.entry-number {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 22px;
+  color: var(--gold-dark);
+  text-align: right;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.entry-body {
+  min-width: 0;
+}
+.entry-title {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 19px;
+  color: var(--navy);
+  margin-bottom: 4px;
+  line-height: 1.3;
+  transition: color 0.2s;
+}
+.entry-desc {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+.entry-meta {
+  text-align: right;
+  font-family: var(--serif-alt);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+.entry-meta .type {
+  display: inline-block;
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  background: var(--cream);
+  border: 0.5px solid var(--border);
+  color: var(--ink);
+  padding: 3px 8px;
+  border-radius: 2px;
+  margin-bottom: 6px;
+}
+.entry-meta .date { display: block; }
+
+/* ============== EMPTY / SEARCH RESULTS ============== */
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--ink-muted);
+  font-family: var(--serif-alt);
+}
+.empty-state .glyph {
+  font-size: 60px;
+  color: var(--gold);
+  margin-bottom: 20px;
+  font-family: var(--serif);
+}
+.empty-state h3 {
+  font-family: var(--serif);
+  font-size: 24px;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+.empty-state p { font-style: italic; font-size: 15px; }
+
+/* Search results global view (when searching from home) */
+.search-results {
+  display: none;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 48px 80px;
+}
+.search-results.active { display: block; }
+
+/* ============== FOOTER ============== */
+footer {
+  background: var(--navy-deep);
+  color: rgba(246,241,230,0.7);
+  padding: 32px 48px;
+  text-align: center;
+  font-family: var(--serif-alt);
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0.3px;
+  border-top: 2px solid var(--gold);
+}
+footer .gold { color: var(--gold); font-style: normal; font-family: var(--serif); }
+
+/* ============== RESPONSIVE ============== */
+@media (max-width: 768px) {
+  .topbar { flex-wrap: wrap; padding: 14px 20px; }
+  .topbar-search { order: 3; width: 100%; max-width: none; }
+  .hero { padding: 50px 20px 36px; }
+  .hero h1 { font-size: 36px; }
+  .hero .subtitle { font-size: 16px; }
+  .library, .interior, .search-results { padding-left: 20px; padding-right: 20px; }
+  .shelf { gap: 24px; }
+  .page { padding: 36px 28px; }
+  .page-header h2 { font-size: 30px; }
+  .entry { grid-template-columns: 30px 1fr; }
+  .entry-meta { grid-column: 2; text-align: left; margin-top: 6px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============== TOP BAR ============== -->
+<div class="topbar">
+  <div class="logo-wrap">
+    <!-- DMI LOGO PLACEHOLDER -- replace this block with:
+         <img src="dmi-logo.png" alt="DMI" style="height:44px;">
+         ...if you have the official logo file. -->
+    <div class="logo-mark"><span>DMI</span></div>
+    <div class="logo-text">
+      <span class="name">DMI</span>
+      <span class="tagline">Documents Library</span>
+    </div>
+  </div>
+
+  <div class="topbar-search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A961" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"></circle>
+      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+    </svg>
+    <input id="search" type="text" placeholder="Search the library…" />
+  </div>
+
+  <div class="visit-pill">
+    Visits <strong id="visitCount">…</strong>
+  </div>
+</div>
+
+<!-- ============== HERO ============== -->
+<section class="hero">
+  <div class="ornament">
+    <div class="rule"></div>
+    <div class="diamond"></div>
+    <div class="rule"></div>
+  </div>
+  <h1>The <span class="it">DMI</span> Documents Library</h1>
+  <p class="subtitle">A curated collection of finance, data, and operational knowledge — gathered for the people who run the business.</p>
+</section>
+
+<!-- ============== LIBRARY VIEW ============== -->
+<main class="library" id="libraryView">
+  <div class="section-head">
+    <h2>Browse the Collection</h2>
+    <div class="meta" id="collectionMeta"></div>
+  </div>
+  <div class="shelf" id="shelf"></div>
+</main>
+
+<!-- ============== SEARCH RESULTS VIEW ============== -->
+<section class="search-results" id="searchResultsView">
+  <button class="back-link" onclick="clearSearch()">Back to the Library</button>
+  <div class="page">
+    <div class="page-header">
+      <div class="volume-label">Search Results</div>
+      <h2 id="searchResultsTitle">Results</h2>
+      <p class="description" id="searchResultsCount"></p>
+    </div>
+    <ul class="entries" id="searchEntries"></ul>
+  </div>
+</section>
+
+<!-- ============== BOOK INTERIOR VIEW ============== -->
+<section class="interior" id="interiorView">
+  <button class="back-link" onclick="closeBook()">Back to the Library</button>
+  <article class="page">
+    <header class="page-header">
+      <div class="volume-label" id="volumeLabel">Volume I</div>
+      <h2 id="bookTitle">Title</h2>
+      <p class="description" id="bookDescription">Description</p>
+    </header>
+    <div class="toc-label">— Table of Contents —</div>
+    <ol class="entries" id="entries"></ol>
+  </article>
+</section>
+
+<footer>
+  Maintained by <span class="gold">DMI · FP&amp;A</span> &nbsp;·&nbsp; For DMI employees only &nbsp;·&nbsp; Last updated <span id="lastUpdated"></span>
+</footer>
+
+<script>
+/* ============================================================
+   CATEGORIES — each one is a "book" on the shelf
+   ============================================================ */
+const CATEGORIES = [
+  { key: "fpa",       label: "Financial Planning & Analysis", short: "FP&A",      volume: "Volume I",   blurb: "Budgets, forecasts, variance, and the quarterly close." },
+  { key: "vena",      label: "Vena",                          short: "Vena",      volume: "Volume II",  blurb: "Submitter guides, admin runbooks, and template inventory." },
+  { key: "datalake",  label: "The Datalake",                  short: "Datalake",  volume: "Volume III", blurb: "Architecture, data dictionaries, and access workflows." },
+  { key: "policies",  label: "Policies & SOPs",               short: "Policies",  volume: "Volume IV",  blurb: "Company policies, procedures, and standards of practice." },
+  { key: "training",  label: "Training & Onboarding",         short: "Training",  volume: "Volume V",   blurb: "Self-paced courses, onboarding plans, and reference material." },
+  { key: "templates", label: "Templates",                     short: "Templates", volume: "Volume VI",  blurb: "Reusable Excel, Word, and PowerPoint templates." },
+  { key: "misc",      label: "Miscellany",                    short: "Misc",      volume: "Volume VII", blurb: "Org charts, glossaries, and everything else worth keeping." }
+];
+
+/* ============================================================
+   DOCUMENT LIBRARY — edit this list as you go
+   ============================================================ */
+const DOCUMENTS = [
+  // FP&A
+  { title: "FY26 Budget Planning Guide",      desc: "Step-by-step guide for the FY26 budget cycle including timelines, owners, and required inputs.", category: "fpa", type: "PDF",  url: "https://example.sharepoint.com/sites/FPA/FY26-Budget-Guide.pdf",       updated: "2026-04-22", tags: ["budget","planning","FY26"] },
+  { title: "Monthly Close Checklist",          desc: "Standard month-end close tasks, due dates, and responsible parties.",                              category: "fpa", type: "XLSX", url: "docs/fpa/monthly-close-checklist.xlsx",                                  updated: "2026-05-01", tags: ["close","monthly","checklist"] },
+  { title: "Variance Analysis Methodology",    desc: "Internal standard for budget vs. actual variance decomposition and commentary.",                  category: "fpa", type: "DOCX", url: "https://example.sharepoint.com/sites/FPA/Variance-Methodology.docx",     updated: "2026-02-14", tags: ["variance","methodology"] },
+
+  // Vena
+  { title: "Vena User Guide — Submitters",     desc: "How to submit your forecast in Vena, including templates, workflow, and approval steps.",         category: "vena", type: "PDF",  url: "docs/vena/vena-submitter-guide.pdf",                                    updated: "2026-03-10", tags: ["vena","submitter"] },
+  { title: "Vena Admin Runbook",               desc: "Administrator runbook for cube refreshes, user provisioning, and troubleshooting.",                category: "vena", type: "LINK", url: "https://example.sharepoint.com/sites/Vena/AdminRunbook",                 updated: "2026-04-05", tags: ["vena","admin"] },
+  { title: "Vena Template Library",            desc: "Master list of approved Vena input templates across all business units.",                          category: "vena", type: "XLSX", url: "docs/vena/template-library.xlsx",                                       updated: "2026-05-08", tags: ["vena","templates"] },
+
+  // Datalake
+  { title: "Datalake Architecture Overview",   desc: "High-level architecture diagram and data flow for the DMI enterprise datalake.",                   category: "datalake", type: "PDF",  url: "docs/datalake/architecture-overview.pdf",                            updated: "2026-01-30", tags: ["architecture","datalake"] },
+  { title: "Data Dictionary — Finance Domain", desc: "Definitions for every finance table, field, source system, and refresh cadence.",                  category: "datalake", type: "XLSX", url: "https://example.sharepoint.com/sites/Datalake/finance-data-dictionary.xlsx", updated: "2026-04-18", tags: ["datalake","dictionary"] },
+  { title: "Access Request Process",           desc: "How to request access to datalake tables, including roles and approval flow.",                     category: "datalake", type: "DOCX", url: "docs/datalake/access-request-process.docx",                          updated: "2026-03-22", tags: ["access","datalake"] },
+
+  // Policies & SOPs
+  { title: "Travel & Expense Policy",          desc: "Current T&E policy including limits, approval flow, and reimbursable categories.",                  category: "policies", type: "PDF",  url: "https://example.sharepoint.com/sites/HR/TE-Policy.pdf",              updated: "2026-01-15", tags: ["T&E","policy"] },
+  { title: "Vendor Onboarding SOP",            desc: "Standard operating procedure for onboarding a new vendor in the AP system.",                        category: "policies", type: "DOCX", url: "docs/policies/vendor-onboarding-sop.docx",                           updated: "2026-02-28", tags: ["vendor","AP","SOP"] },
+
+  // Training & Onboarding
+  { title: "New Hire Finance Onboarding",      desc: "Two-week onboarding plan for new finance hires with key contacts and reading list.",                category: "training", type: "PDF",  url: "docs/training/new-hire-onboarding.pdf",                              updated: "2026-04-01", tags: ["onboarding","new hire"] },
+  { title: "Excel for FP&A — Internal Course", desc: "Self-paced Excel training tailored to DMI FP&A workflows. Includes practice files.",               category: "training", type: "LINK", url: "https://example.sharepoint.com/sites/Training/Excel-for-FPA",        updated: "2026-03-15", tags: ["excel","training"] },
+
+  // Templates
+  { title: "Forecast Submission Template",     desc: "Standard monthly forecast submission template with formulas and validations.",                     category: "templates", type: "XLSX", url: "docs/templates/forecast-template.xlsx",                             updated: "2026-05-05", tags: ["forecast"] },
+  { title: "Capex Request Form",               desc: "Capital expenditure request form with ROI section and approval matrix.",                            category: "templates", type: "XLSX", url: "docs/templates/capex-request-form.xlsx",                            updated: "2026-04-10", tags: ["capex","ROI"] },
+  { title: "Board Deck Template",              desc: "Quarterly board deck template with placeholders for KPIs and commentary.",                          category: "templates", type: "PPTX", url: "docs/templates/board-deck-template.pptx",                           updated: "2026-02-20", tags: ["board","deck"] },
+
+  // Misc
+  { title: "Org Chart — Finance",              desc: "Current org chart for the global finance organization.",                                            category: "misc", type: "PDF",  url: "docs/misc/finance-org-chart.pdf",                                       updated: "2026-05-01", tags: ["org","finance"] },
+  { title: "Glossary of Finance Acronyms",     desc: "DMI-specific finance glossary — every acronym you'll hear in your first month.",                    category: "misc", type: "DOCX", url: "docs/misc/finance-glossary.docx",                                       updated: "2026-03-05", tags: ["glossary","acronyms"] }
+];
+
+/* ============================================================
+   APP LOGIC
+   ============================================================ */
+function $(id){ return document.getElementById(id); }
+function fmtDate(iso){ return new Date(iso).toLocaleDateString("en-US",{year:"numeric",month:"short",day:"numeric"}); }
+function escapeHtml(s){ return s.replace(/[&<>'"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;","\"":"&quot;"}[c])); }
+
+function docsInCategory(key){ return DOCUMENTS.filter(d => d.category === key); }
+
+/* ---- Library shelf ---- */
+function renderShelf() {
+  const shelf = $("shelf");
+  shelf.innerHTML = CATEGORIES.map(c => {
+    const count = docsInCategory(c.key).length;
+    return `
+      <div class="book" data-cat="${c.key}" onclick="openBook('${c.key}')">
+        <div class="book-cover">
+          <div class="book-frame"></div>
+          <div class="book-volume">${c.volume}</div>
+          <div class="book-title">${c.short}</div>
+          <div class="book-subtitle">${c.blurb}</div>
+          <div class="book-footer">
+            <div class="book-count"><span class="num">${count}</span> document${count===1?"":"s"}</div>
+            <div class="book-emblem">D</div>
+          </div>
+        </div>
+      </div>`;
+  }).join("");
+
+  $("collectionMeta").textContent = `${CATEGORIES.length} volumes · ${DOCUMENTS.length} documents`;
+}
+
+/* ---- Book interior ---- */
+function openBook(key) {
+  const cat = CATEGORIES.find(c => c.key === key);
+  const docs = docsInCategory(key).sort((a,b) => new Date(b.updated) - new Date(a.updated));
+
+  $("volumeLabel").textContent = cat.volume;
+  $("bookTitle").textContent = cat.label;
+  $("bookDescription").textContent = cat.blurb;
+
+  $("entries").innerHTML = docs.length === 0
+    ? `<div class="empty-state"><div class="glyph">∅</div><h3>No entries yet</h3><p>This volume is currently empty.</p></div>`
+    : docs.map((d,i) => `
+        <li>
+          <a class="entry" href="${escapeHtml(d.url)}" target="_blank" rel="noopener" onclick="trackClick('${d.title.replace(/'/g,"\\'")}','${d.category}')">
+            <div class="entry-number">${toRoman(i+1)}.</div>
+            <div class="entry-body">
+              <div class="entry-title">${escapeHtml(d.title)}</div>
+              <div class="entry-desc">${escapeHtml(d.desc)}</div>
+            </div>
+            <div class="entry-meta">
+              <div class="type">${escapeHtml(d.type)}</div>
+              <div class="date">${fmtDate(d.updated)}</div>
+            </div>
+          </a>
+        </li>`).join("");
+
+  $("libraryView").style.display = "none";
+  $("searchResultsView").classList.remove("active");
+  $("interiorView").classList.add("active");
+  window.scrollTo({top:0, behavior:"smooth"});
+
+  if (typeof gtag === "function") {
+    gtag("event", "open_volume", { volume: cat.short });
+  }
+}
+
+function closeBook() {
+  $("interiorView").classList.remove("active");
+  $("searchResultsView").classList.remove("active");
+  $("libraryView").style.display = "block";
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ---- Search ---- */
+function handleSearch(q) {
+  q = q.toLowerCase().trim();
+  if (!q) { clearSearch(); return; }
+
+  const matches = DOCUMENTS.filter(d =>
+    d.title.toLowerCase().includes(q) ||
+    d.desc.toLowerCase().includes(q) ||
+    (d.tags || []).some(t => t.toLowerCase().includes(q)) ||
+    d.type.toLowerCase().includes(q) ||
+    (CATEGORIES.find(c => c.key === d.category)?.label || "").toLowerCase().includes(q)
+  );
+
+  $("searchResultsTitle").textContent = `"${q}"`;
+  $("searchResultsCount").textContent = `${matches.length} result${matches.length===1?"":"s"} across the library`;
+
+  $("searchEntries").innerHTML = matches.length === 0
+    ? `<div class="empty-state"><div class="glyph">∅</div><h3>Nothing found</h3><p>Try a different keyword.</p></div>`
+    : matches.map((d,i) => {
+        const cat = CATEGORIES.find(c => c.key === d.category);
+        return `
+        <li>
+          <a class="entry" href="${escapeHtml(d.url)}" target="_blank" rel="noopener" onclick="trackClick('${d.title.replace(/'/g,"\\'")}','${d.category}')">
+            <div class="entry-number">${toRoman(i+1)}.</div>
+            <div class="entry-body">
+              <div class="entry-title">${escapeHtml(d.title)}</div>
+              <div class="entry-desc">${escapeHtml(d.desc)} <em style="color:var(--gold-dark)">· ${escapeHtml(cat.short)}</em></div>
+            </div>
+            <div class="entry-meta">
+              <div class="type">${escapeHtml(d.type)}</div>
+              <div class="date">${fmtDate(d.updated)}</div>
+            </div>
+          </a>
+        </li>`;
+      }).join("");
+
+  $("libraryView").style.display = "none";
+  $("interiorView").classList.remove("active");
+  $("searchResultsView").classList.add("active");
+}
+function clearSearch() {
+  $("search").value = "";
+  closeBook();
+}
+
+/* ---- Helpers ---- */
+function toRoman(num) {
+  const map = [["M",1000],["CM",900],["D",500],["CD",400],["C",100],["XC",90],["L",50],["XL",40],["X",10],["IX",9],["V",5],["IV",4],["I",1]];
+  let res = "";
+  for (const [r,v] of map) { while (num >= v) { res += r; num -= v; } }
+  return res;
+}
+
+function trackClick(title, category) {
+  if (typeof gtag === "function") {
+    gtag("event", "document_open", { doc_title: title, doc_category: category });
+  }
+}
+
+/* ---- Visit counter (CountAPI - free, no signup) ---- */
+async function loadVisitCount() {
+  try {
+    const res = await fetch("https://api.countapi.xyz/hit/dmi-documents-library/visits");
+    const data = await res.json();
+    $("visitCount").textContent = (data.value || 0).toLocaleString();
+  } catch (err) {
+    $("visitCount").textContent = "—";
+  }
+}
+
+/* ---- Init ---- */
+$("search").addEventListener("input", e => handleSearch(e.target.value));
+$("lastUpdated").textContent = new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
+renderShelf();
+loadVisitCount();
+</script>
+</body>
+</html>
